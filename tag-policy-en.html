@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEWO TAG Policy — WEWO Media</title>
+<meta name="description" content="WEWO TAG Policy — WEWO Media Sp. z o.o.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://wewomedia.com/legal/tag-policy-en.html">
+<link rel="alternate" hreflang="pl" href="https://wewomedia.com/legal/tag-policy-pl.html">
+<link rel="alternate" hreflang="en" href="https://wewomedia.com/legal/tag-policy-en.html">
+<link rel="alternate" hreflang="de" href="https://wewomedia.com/legal/tag-policy-de.html">
+<link rel="alternate" hreflang="fr" href="https://wewomedia.com/legal/tag-policy-fr.html">
+<link rel="alternate" hreflang="es" href="https://wewomedia.com/legal/tag-policy-es.html">
+<link rel="alternate" hreflang="no" href="https://wewomedia.com/legal/tag-policy-no.html">
+<link rel="alternate" hreflang="x-default" href="https://wewomedia.com/legal/tag-policy-en.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C81020'/%3E%3Cpath d='M7 9.5 11.2 22.5 16 12.6 20.8 22.5 25 9.5' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="wrap">
+    <a class="brand" href="../index.html?lang=en">
+      <span class="mark"><svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 9.5 11 22.8 16 12 21 22.8 25.5 9.5" fill="none" stroke="#fff" stroke-width="3.6"/></svg></span>
+      WEWO <span class="brand-sub">Media</span>
+    </a>
+    <nav class="lnav" aria-label="Legal document">
+      <a class="back" href="../index.html?lang=en">← Back to site</a>
+      <div class="langs"><a href="tag-policy-pl.html" hreflang="pl">PL</a><a href="tag-policy-en.html" hreflang="en" aria-current="page">EN</a><a href="tag-policy-de.html" hreflang="de">DE</a><a href="tag-policy-fr.html" hreflang="fr">FR</a><a href="tag-policy-es.html" hreflang="es">ES</a><a href="tag-policy-no.html" hreflang="no">NO</a></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="doc-head">
+    <p class="eyebrow">Legal document · Last updated: 4 October 2023</p>
+    <h1>WEWO TAG Policy</h1>
+    <p class="doc-meta">Wewo Media Sp. z o.o. · ul. Mała 18/10a, 25-012 Kielce · NIP PL7011167635 · KRS 0001061932</p>
+    <p class="doc-note">This translation is for information only; the Polish version is binding.</p>
+  </div>
+  <div class="grid">
+    <article class="doc">
+<p>Technical instructions, data security, and privacy documentation</p>
+<h2 id="technical-instructions-for-implementing-wewo-tag-scripts">Technical Instructions for Implementing WEWO TAG Scripts</h2>
+<p>Supplementary document to the Implementation Guide</p>
+<h3 id="1-script-location">1. Script Location</h3>
+<p>The WEWO script should be placed in the HTML code of the website, preferably in the &lt;head&gt; section, or at the end of the &lt;body&gt; section. The minimal implementation looks like this:</p>
+<pre><code>&lt;script src=&quot;https://rtg.wewomedia.com/track/code.js&quot; async=&quot;true&quot; type=&quot;text/javascript&quot;&gt;&lt;/script&gt;
+&lt;script type=&quot;text/javascript&quot;&gt;
+  window.wewo = window.wewo || [];
+  window.wewo.push(
+    { event: &quot;account&quot;, account: &quot;THE ACCOUNT ID&quot; },
+    { event: &quot;email&quot;, email: &quot;USER EMAIL ADDRESS&quot; },
+    { event: &quot;page_view&quot; }
+  );
+&lt;/script&gt;
+</code></pre>
+<p>In place of THE ACCOUNT ID, enter the account ID provided by WEWO (or by the customer), and USER EMAIL ADDRESS – the user’s email address (or its SHA1 hash).</p>
+<h3 id="2-integration-on-different-sites">2. Integration on Different Sites</h3>
+<p>Additional implementations are provided for:</p>
+<ul>
+<li><strong>Product pages:</strong> { event: "product", productID: "PRODUCT ID" }</li>
+<li><strong>Product list pages:</strong> { event: "list", listProductIDs: [...] }</li>
+<li><strong>Basket pages:</strong> { event: "basket", items: [...] }</li>
+<li><strong>Order confirmation pages:</strong> { event: "confirmation", id: "TRANSACTION ID", items: [...] }</li>
+</ul>
+<h3 id="3-lead-sales-tracking-pixel">3. Lead / Sales Tracking Pixel</h3>
+<p>The individual pixel is provided by WEWO for specific campaigns. The pixel should be embedded according to the instructions from the campaign manager.</p>
+<p>*For detailed instructions and implementation information, please refer to the Implementation Guide file.</p>
+<h2 id="wewo-data-security-policy">WEWO Data Security Policy</h2>
+<h3 id="1-implementation-security">1. Implementation Security</h3>
+<ul>
+<li>The WEWO TAG script is delivered from the HTTPS server https://rtg.wewomedia.com.</li>
+<li>All user data (e.g. e-mail) can be sent in encrypted form using SHA1 hash.</li>
+<li>It is recommended to test the script implementation in a development environment before deploying it to production.</li>
+</ul>
+<h3 id="2-responsibility-for-the-implementation-and-operation-of-scripts">2. Responsibility for the Implementation and Operation of Scripts</h3>
+<ul>
+<li>The advertiser is responsible for the correct implementation of the script on their website. We declare that the script is free from technical and legal defects. However, we do not guarantee its correct operation or behavior in every situation.</li>
+<li>Errors resulting from conflicts with other scripts or changes in the site structure may affect the correct operation of tracking, attribution and validation ultimately lies with the advertiser, and the codes help count transactions.</li>
+<li>WEWO MEDIA is not responsible for the implementation of the script on the client side or the lack of monitoring of the script’s operation.</li>
+<li>The WEWO TAG script responsible for IP retargeting (RTG) is designed to support advertising campaigns and track conversions. Final conversion attribution and traffic source tracking rests solely with the advertiser, who bears full responsibility for analyzing and interpreting the script’s performance.</li>
+<li>WEWO MEDIA is not liable for any damage caused by incorrectly functioning technical tools, scripts or systems, as well as the advertiser’s environment.</li>
+<li>If any irregularities in the operation of the script or WEWO systems are noticed, the advertiser is obliged to immediately report such a situation to WEWO MEDIA, stop or pause the advertising campaign and arrange a traffic audit and analysis of the script’s operation.</li>
+</ul>
+<p>Errors in the operation of the script may result from problems on the advertiser’s/partner’s side, for many technical reasons, e.g.:</p>
+<p>A. Incorrect script implementation (e.g. with HTML/JS errors)</p>
+<p>B. Conflicts with other scripts or tags on the client’s site</p>
+<p>C. Changes to the website without informing Wewo Media (e.g. changing the structure of forms)</p>
+<p>D. No client-side testing, no audit of script operation (influence of other scripts)</p>
+<p>E. Incorrect management of cookies or user data, which may affect conversion counting and attribution of conversions to the source</p>
+<p>F. Other technical issues that may arise in the client/advertiser environment over which WEWO MEDIA has no influence</p>
+<h3 id="3-operation-verification">3. Operation Verification</h3>
+<ul>
+<li>WEWO recommends conducting an audit after implementation and after each change to the website structure.</li>
+<li>Team meetings are possible for technical synchronization.</li>
+</ul>
+<h2 id="privacy-policy-wewo-script">Privacy Policy (WEWO Script)</h2>
+<h3 id="1-data-collected">1. Data Collected</h3>
+<ul>
+<li>The script collects data about user behavior on the website (e.g. page views, interactions with products, shopping cart contents).</li>
+<li>If an email address (or its hash) is provided, it can be used to match the user in the WEWO database.</li>
+</ul>
+<h3 id="2-data-processing">2. Data Processing</h3>
+<ul>
+<li>The data is processed to create user profiles and optimize advertising campaigns (remarketing, retargeting, personalization).</li>
+<li>E-mails are sent exclusively from WEWO servers, under the WEWO MEDIA brand, based on the opt-in consents.</li>
+<li>The WEWO TAG script may use cookies and similar technologies (e.g. localStorage, web beacons) to: identify returning users, analyze their behavior on the website, match advertising content (profiling and personalization), track the conversion path (lead and sales attribution).</li>
+<li>Cookies may be first-party files (placed by the advertiser’s domain) or third-party files (e.g., from the rtg.wewomedia.com domain). The storage time of cookies depends on their purpose and may range from one session to several months.</li>
+<li>The user can manage consent to cookies using browser settings or the consent mechanism (so-called CMP – Consent Management Platform).</li>
+<li>The advertiser is obliged to ensure an appropriate mechanism for obtaining and documenting consent in accordance with the provisions of the GDPR and ePrivacy (e.g. Directive 2002/58/EC) or other relevant provisions regarding the protection of personal data and/or their processing.</li>
+</ul>
+<h3 id="gdpr-compliance-rules">GDPR Compliance Rules</h3>
+<ul>
+<li>The script does not collect personal data directly – if the email function is used, the advertiser should ensure compliance with GDPR (e.g. appropriate information in the user’s privacy policy).</li>
+</ul>
+<p>Processing of IP addresses: As part of the WEWO script’s operation, IP addresses of users visiting the advertiser’s website may be collected and processed. This information is used for the following purposes:</p>
+<p>A. Analytical (e.g. measuring the number of unique users)</p>
+<p>B. Marketing (e.g. IP retargeting)</p>
+<p>C. Security (e.g. preventing abuse and bot attacks)</p>
+<ul>
+<li>IP addresses can be used to: identify the user’s approximate geolocation (country, city), detect abuse (e.g., attempted fraud), and tailor ads using the IP retargeting (RTG) model. IP addresses are not combined with other personal data about the user unless the user has voluntarily provided such data (e.g., email address). WEWO does not use IP addresses to uniquely identify a natural person, but rather as a technical session and location identifier. The advertiser should inform users accordingly about the processing of IP addresses in its privacy policy, in accordance with the requirements of the GDPR and local data protection regulations.</li>
+<li>WEWO provides GDPR-compliant mechanisms for processing hashed data.</li>
+</ul>
+<h2 id="how-the-script-works">How the Script Works</h2>
+<ol>
+<li>The script works based on event-based tracking – this means that each user interaction is sent as an event (e.g. page_view, basket, confirmation).</li>
+<li>Information is sent in real time to the WEWO infrastructure.</li>
+<li>Data is analyzed by systems based on machine learning to:<ul>
+<li>Identify potential conversions, track conversions, count conversions</li>
+<li>Provide tailored marketing content</li>
+<li>Optimize campaigns in real-time</li>
+<li>Enable retargeting (RTG) based on users’ IP addresses</li>
+<li>Based on data on user activity, including their IP addresses, it is possible to direct retargeting campaigns (RTG)</li>
+<li>Retargeting (RTG) allows you to re-engage with users who have previously visited an advertiser’s website by matching advertising content on other pages or channels. These activities serve to increase conversions and improve campaign effectiveness.</li>
+</ul>
+</li>
+</ol>
+<h2 id="4-technical-operation-of-the-wewo-script">4. Technical Operation of the WEWO Script</h2>
+<p>The WEWO script is based on modern analytical and tracking mechanisms. Its operation includes:</p>
+<h3 id="41-asynchronous-loading-from-an-external-source">4.1. Asynchronous Loading from an External Source</h3>
+<p>The script is embedded on the advertiser’s website using the &lt;script&gt; tag and loaded from a secure source: https://rtg.wewomedia.com/track/code.js</p>
+<p>It works asynchronously, which means it does not affect the loading of page content or its performance.</p>
+<h3 id="42-event-driven-model">4.2. Event-Driven Model</h3>
+<p>Based on the window.wewo structure, which acts as an event queue. Example events include:</p>
+<ul>
+<li><strong>page_view</strong> – page display</li>
+<li><strong>product</strong> – visiting the product page</li>
+<li><strong>basket</strong> – adding a product to the basket</li>
+<li><strong>confirmation</strong> – confirmation of the transaction</li>
+<li><strong>email_hash</strong> – transmitting the hashed email</li>
+<li><strong>custom</strong> – non-standard events configured individually</li>
+</ul>
+<p>Each event is sent to the WEWO infrastructure in real time.</p>
+<h3 id="43-data-processing">4.3. Data Processing</h3>
+<p>The data sent by the script goes to the WEWO analytical system, which:</p>
+<ul>
+<li>Analyzes the user’s path (behavioral tracking)</li>
+<li>Builds dynamic user profiles</li>
+<li>Combines data with advertising campaigns and retargeting</li>
+<li>Supports personalization and product recommendations</li>
+</ul>
+<p>The system can use machine learning (AI/ML) to identify conversion patterns and optimize campaigns.</p>
+<h3 id="44-user-identification">4.4. User Identification</h3>
+<p>Identification can be based on:</p>
+<ul>
+<li>Email address (hash or plaintext)</li>
+<li>IP address</li>
+<li>Cookies and browser identifiers</li>
+<li>Browser fingerprinting (optional)</li>
+</ul>
+<p>WEWO TAG does not aim to uniquely identify your identity, but only to segment users for marketing purposes.</p>
+<h3 id="45-compatibility-and-security">4.5. Compatibility and Security</h3>
+<p>Script – detailed information and rules:</p>
+<ul>
+<li>Works on most browsers and devices</li>
+<li>Is compliant with GDPR and ePrivacy (provided that it is correctly implemented by the client/advertiser)</li>
+<li>Can be tested using the WEWO debugger or tag manager (e.g. GTM)</li>
+<li>Supports dynamic campaigns, e-commerce tracking and CRM sync (optional)</li>
+</ul>
+<p>Wewo Media Sp. z o.o.<br />
+ul. Mała 18/10a<br />
+25-012 Kielce<br />
+VAT EU: PL 7011167635<br />
+KRS: 0001061932<br />
+REGON: 526603033</p>
+<p>Approved on: 08/05/2024</p>
+    </article>
+    <aside class="toc" aria-label="Contents">
+      <div class="toc-title">Contents</div>
+      <ul><li><a href="#technical-instructions-for-implementing-wewo-tag-scripts">Technical Instructions for Implementing WEWO TAG Scripts</a></li><li><a href="#wewo-data-security-policy">WEWO Data Security Policy</a></li><li><a href="#privacy-policy-wewo-script">Privacy Policy (WEWO Script)</a></li><li><a href="#how-the-script-works">How the Script Works</a></li><li><a href="#4-technical-operation-of-the-wewo-script">4. Technical Operation of the WEWO Script</a></li></ul>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wewo Media Sp. z o.o.</span>
+    <span><a href="privacy-en.html">Privacy Policy</a> · <a href="tag-policy-en.html">WEWO TAG Policy</a> · <a href="../index.html?lang=en">Back to site</a></span>
+  </div>
+</footer>
+</body>
+</html>

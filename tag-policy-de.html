@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEWO TAG Policy — WEWO Media</title>
+<meta name="description" content="WEWO TAG Policy — WEWO Media Sp. z o.o.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://wewomedia.com/legal/tag-policy-de.html">
+<link rel="alternate" hreflang="pl" href="https://wewomedia.com/legal/tag-policy-pl.html">
+<link rel="alternate" hreflang="en" href="https://wewomedia.com/legal/tag-policy-en.html">
+<link rel="alternate" hreflang="de" href="https://wewomedia.com/legal/tag-policy-de.html">
+<link rel="alternate" hreflang="fr" href="https://wewomedia.com/legal/tag-policy-fr.html">
+<link rel="alternate" hreflang="es" href="https://wewomedia.com/legal/tag-policy-es.html">
+<link rel="alternate" hreflang="no" href="https://wewomedia.com/legal/tag-policy-no.html">
+<link rel="alternate" hreflang="x-default" href="https://wewomedia.com/legal/tag-policy-en.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C81020'/%3E%3Cpath d='M7 9.5 11.2 22.5 16 12.6 20.8 22.5 25 9.5' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="wrap">
+    <a class="brand" href="../index.html?lang=de">
+      <span class="mark"><svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 9.5 11 22.8 16 12 21 22.8 25.5 9.5" fill="none" stroke="#fff" stroke-width="3.6"/></svg></span>
+      WEWO <span class="brand-sub">Media</span>
+    </a>
+    <nav class="lnav" aria-label="Rechtliches Dokument">
+      <a class="back" href="../index.html?lang=de">← Zurück zur Website</a>
+      <div class="langs"><a href="tag-policy-pl.html" hreflang="pl">PL</a><a href="tag-policy-en.html" hreflang="en">EN</a><a href="tag-policy-de.html" hreflang="de" aria-current="page">DE</a><a href="tag-policy-fr.html" hreflang="fr">FR</a><a href="tag-policy-es.html" hreflang="es">ES</a><a href="tag-policy-no.html" hreflang="no">NO</a></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="doc-head">
+    <p class="eyebrow">Rechtliches Dokument · Zuletzt aktualisiert: 4.10.2023</p>
+    <h1>WEWO TAG Policy</h1>
+    <p class="doc-meta">Wewo Media Sp. z o.o. · ul. Mała 18/10a, 25-012 Kielce · NIP PL7011167635 · KRS 0001061932</p>
+    <p class="doc-note">Diese Übersetzung dient nur der Information; verbindlich ist die polnische Fassung.</p>
+  </div>
+  <div class="grid">
+    <article class="doc">
+<p>Technische Anweisungen, Datensicherheit und Datenschutzdokumentation</p>
+<h2 id="technische-anweisungen-zur-implementierung-von-wewo-tag-skripten">Technische Anweisungen zur Implementierung von WEWO TAG-Skripten</h2>
+<p>Ergänzendes Dokument zum Implementierungsleitfaden</p>
+<h3 id="1-position-des-skripts">1. Position des Skripts</h3>
+<p>Das WEWO-Skript sollte im HTML-Code der Website platziert werden, vorzugsweise im Abschnitt &lt;head&gt; oder am Ende des Abschnitts &lt;body&gt;. Die minimale Implementierung sieht wie folgt aus:</p>
+<pre><code>&lt;script src=&quot;https://rtg.wewomedia.com/track/code.js&quot; async=&quot;true&quot; type=&quot;text/javascript&quot;&gt;&lt;/script&gt;
+&lt;script type=&quot;text/javascript&quot;&gt;
+  window.wewo = window.wewo || [];
+  window.wewo.push(
+    { event: &quot;account&quot;, account: &quot;THE ACCOUNT ID&quot; },
+    { event: &quot;email&quot;, email: &quot;USER EMAIL ADDRESS&quot; },
+    { event: &quot;page_view&quot; }
+  );
+&lt;/script&gt;
+</code></pre>
+<p>Anstelle von THE ACCOUNT ID geben Sie die von WEWO (oder vom Kunden) bereitgestellte Konto-ID ein, und anstelle von USER EMAIL ADDRESS die E-Mail-Adresse des Nutzers (oder deren SHA1-Hash).</p>
+<h3 id="2-integration-auf-verschiedenen-seiten">2. Integration auf verschiedenen Seiten</h3>
+<p>Für folgende Fälle stehen zusätzliche Implementierungen zur Verfügung:</p>
+<ul>
+<li><strong>Produktseiten:</strong> { event: "product", productID: "PRODUCT ID" }</li>
+<li><strong>Produktlistenseiten:</strong> { event: "list", listProductIDs: [...] }</li>
+<li><strong>Warenkorbseiten:</strong> { event: "basket", items: [...] }</li>
+<li><strong>Bestellbestätigungsseiten:</strong> { event: "confirmation", id: "TRANSACTION ID", items: [...] }</li>
+</ul>
+<h3 id="3-lead-und-verkaufs-tracking-pixel">3. Lead- und Verkaufs-Tracking-Pixel</h3>
+<p>Das individuelle Pixel wird von WEWO für bestimmte Kampagnen bereitgestellt. Das Pixel sollte gemäß den Anweisungen des Kampagnenbetreuers eingebunden werden.</p>
+<p>*Detaillierte Anweisungen und Informationen zur Implementierung finden Sie in der Datei des Implementierungsleitfadens.</p>
+<h2 id="wewo-richtlinie-zur-datensicherheit">WEWO-Richtlinie zur Datensicherheit</h2>
+<h3 id="1-sicherheit-der-implementierung">1. Sicherheit der Implementierung</h3>
+<ul>
+<li>Das WEWO TAG-Skript wird von dem HTTPS-Server https://rtg.wewomedia.com bereitgestellt.</li>
+<li>Alle Nutzerdaten (z. B. E-Mail) können in verschlüsselter Form mittels SHA1-Hash übermittelt werden.</li>
+<li>Es wird empfohlen, die Implementierung des Skripts in einer Entwicklungsumgebung zu testen, bevor es in der Produktion eingesetzt wird.</li>
+</ul>
+<h3 id="2-verantwortung-fur-implementierung-und-betrieb-der-skripte">2. Verantwortung für Implementierung und Betrieb der Skripte</h3>
+<ul>
+<li>Der Werbetreibende ist für die korrekte Implementierung des Skripts auf seiner Website verantwortlich. Wir erklären, dass das Skript frei von technischen und rechtlichen Mängeln ist. Wir garantieren jedoch nicht für seinen korrekten Betrieb oder sein Verhalten in jeder Situation.</li>
+<li>Fehler, die aus Konflikten mit anderen Skripten oder Änderungen der Seitenstruktur resultieren, können den korrekten Betrieb von Tracking und Attribution beeinträchtigen; die abschließende Validierung liegt beim Werbetreibenden, und die Codes helfen beim Zählen von Transaktionen.</li>
+<li>WEWO MEDIA ist nicht verantwortlich für die Implementierung des Skripts auf Kundenseite oder für die fehlende Überwachung des Skriptbetriebs.</li>
+<li>Das für IP-Retargeting (RTG) verantwortliche WEWO TAG-Skript ist dafür ausgelegt, Werbekampagnen zu unterstützen und Conversions zu verfolgen. Die endgültige Conversion-Attribution und die Verfolgung der Traffic-Quelle obliegen ausschließlich dem Werbetreibenden, der die volle Verantwortung für die Analyse und Interpretation der Skriptleistung trägt.</li>
+<li>WEWO MEDIA haftet nicht für Schäden, die durch fehlerhaft funktionierende technische Werkzeuge, Skripte oder Systeme sowie die Umgebung des Werbetreibenden verursacht werden.</li>
+<li>Werden Unregelmäßigkeiten im Betrieb des Skripts oder der WEWO-Systeme festgestellt, ist der Werbetreibende verpflichtet, diese Situation unverzüglich an WEWO MEDIA zu melden, die Werbekampagne zu stoppen oder zu pausieren und ein Traffic-Audit sowie eine Analyse des Skriptbetriebs zu vereinbaren.</li>
+</ul>
+<p>Fehler im Betrieb des Skripts können auf Probleme auf Seiten des Werbetreibenden oder Partners aus vielen technischen Gründen zurückzuführen sein, z. B.:</p>
+<p>A. Fehlerhafte Implementierung des Skripts (z. B. mit HTML/JS-Fehlern)</p>
+<p>B. Konflikte mit anderen Skripten oder Tags auf der Kundenseite</p>
+<p>C. Änderungen an der Website ohne Information von Wewo Media (z. B. Änderung der Struktur von Formularen)</p>
+<p>D. Keine Tests auf Kundenseite, kein Audit des Skriptbetriebs (Einfluss anderer Skripte)</p>
+<p>E. Fehlerhafte Verwaltung von Cookies oder Nutzerdaten, die die Zählung von Conversions und die Zuordnung von Conversions zur Quelle beeinflussen kann</p>
+<p>F. Sonstige technische Probleme, die in der Umgebung des Kunden oder Werbetreibenden auftreten können und auf die WEWO MEDIA keinen Einfluss hat</p>
+<h3 id="3-uberprufung-des-betriebs">3. Überprüfung des Betriebs</h3>
+<ul>
+<li>WEWO empfiehlt, nach der Implementierung und nach jeder Änderung der Website-Struktur ein Audit durchzuführen.</li>
+<li>Teamsitzungen zur technischen Abstimmung sind möglich.</li>
+</ul>
+<h2 id="datenschutzerklarung-wewo-skript">Datenschutzerklärung (WEWO-Skript)</h2>
+<h3 id="1-erhobene-daten">1. Erhobene Daten</h3>
+<ul>
+<li>Das Skript erhebt Daten über das Nutzerverhalten auf der Website (z. B. Seitenaufrufe, Interaktionen mit Produkten, Inhalt des Warenkorbs).</li>
+<li>Wird eine E-Mail-Adresse (oder deren Hash) übermittelt, kann sie zur Zuordnung des Nutzers in der WEWO-Datenbank verwendet werden.</li>
+</ul>
+<h3 id="2-datenverarbeitung">2. Datenverarbeitung</h3>
+<ul>
+<li>Die Daten werden verarbeitet, um Nutzerprofile zu erstellen und Werbekampagnen zu optimieren (Remarketing, Retargeting, Personalisierung).</li>
+<li>E-Mails werden ausschließlich von WEWO-Servern unter der Marke WEWO MEDIA auf Grundlage von Opt-in-Einwilligungen versendet.</li>
+<li>Das WEWO TAG-Skript kann Cookies und ähnliche Technologien (z. B. localStorage, Web Beacons) verwenden, um: wiederkehrende Nutzer zu identifizieren, ihr Verhalten auf der Website zu analysieren, Werbeinhalte anzupassen (Profiling und Personalisierung) und den Conversion-Pfad zu verfolgen (Lead- und Verkaufsattribution).</li>
+<li>Cookies können First-Party-Dateien (von der Domain des Werbetreibenden gesetzt) oder Third-Party-Dateien (z. B. von der Domain rtg.wewomedia.com) sein. Die Speicherdauer von Cookies hängt von ihrem Zweck ab und kann von einer Sitzung bis zu mehreren Monaten reichen.</li>
+<li>Der Nutzer kann die Einwilligung zu Cookies über Browsereinstellungen oder einen Einwilligungsmechanismus (sogenanntes CMP – Consent Management Platform) verwalten.</li>
+<li>Der Werbetreibende ist verpflichtet, einen geeigneten Mechanismus zur Einholung und Dokumentation der Einwilligung gemäß den Bestimmungen der DSGVO und ePrivacy (z. B. Richtlinie 2002/58/EG) oder anderen einschlägigen Vorschriften zum Schutz personenbezogener Daten und/oder deren Verarbeitung sicherzustellen.</li>
+</ul>
+<h3 id="regeln-zur-dsgvo-konformitat">Regeln zur DSGVO-Konformität</h3>
+<ul>
+<li>Das Skript erhebt keine personenbezogenen Daten direkt – wird die E-Mail-Funktion genutzt, sollte der Werbetreibende die DSGVO-Konformität sicherstellen (z. B. geeignete Informationen in der Datenschutzerklärung des Nutzers).</li>
+</ul>
+<p>Verarbeitung von IP-Adressen: Im Rahmen des Betriebs des WEWO-Skripts können IP-Adressen von Nutzern, die die Website des Werbetreibenden besuchen, erhoben und verarbeitet werden. Diese Informationen werden für folgende Zwecke verwendet:</p>
+<p>A. Analytische Zwecke (z. B. Messung der Anzahl eindeutiger Nutzer)</p>
+<p>B. Marketingzwecke (z. B. IP-Retargeting)</p>
+<p>C. Sicherheitszwecke (z. B. Verhinderung von Missbrauch und Bot-Angriffen)</p>
+<ul>
+<li>IP-Adressen können verwendet werden, um: den ungefähren geografischen Standort des Nutzers zu bestimmen (Land, Stadt), Missbrauch zu erkennen (z. B. Betrugsversuche) und Anzeigen mithilfe des IP-Retargeting-Modells (RTG) anzupassen. IP-Adressen werden nicht mit anderen personenbezogenen Daten über den Nutzer verknüpft, es sei denn, der Nutzer hat solche Daten freiwillig bereitgestellt (z. B. E-Mail-Adresse). WEWO verwendet IP-Adressen nicht zur eindeutigen Identifizierung einer natürlichen Person, sondern als technische Sitzungs- und Standortkennung. Der Werbetreibende sollte die Nutzer in seiner Datenschutzerklärung entsprechend über die Verarbeitung von IP-Adressen informieren, im Einklang mit den Anforderungen der DSGVO und der lokalen Datenschutzvorschriften.</li>
+<li>WEWO stellt DSGVO-konforme Mechanismen zur Verarbeitung gehashter Daten bereit.</li>
+</ul>
+<h2 id="funktionsweise-des-skripts">Funktionsweise des Skripts</h2>
+<ol>
+<li>Das Skript arbeitet auf Basis ereignisbasierter Verfolgung – das bedeutet, dass jede Interaktion des Nutzers als Ereignis gesendet wird (z. B. page_view, basket, confirmation).</li>
+<li>Informationen werden in Echtzeit an die WEWO-Infrastruktur gesendet.</li>
+<li>Daten werden von Systemen auf Basis maschinellen Lernens analysiert, um:<ul>
+<li>potenzielle Conversions zu identifizieren, Conversions zu verfolgen, Conversions zu zählen</li>
+<li>maßgeschneiderte Marketinginhalte bereitzustellen</li>
+<li>Kampagnen in Echtzeit zu optimieren</li>
+<li>Retargeting (RTG) auf Basis der IP-Adressen der Nutzer zu ermöglichen</li>
+<li>auf Basis von Daten zur Nutzeraktivität, einschließlich ihrer IP-Adressen, Retargeting-Kampagnen (RTG) zu steuern</li>
+<li>Retargeting (RTG) ermöglicht es, Nutzer erneut anzusprechen, die zuvor die Website eines Werbetreibenden besucht haben, indem Werbeinhalte auf anderen Seiten oder Kanälen angepasst werden. Diese Maßnahmen dienen der Steigerung von Conversions und der Verbesserung der Kampagneneffektivität.</li>
+</ul>
+</li>
+</ol>
+<h2 id="4-technischer-betrieb-des-wewo-skripts">4. Technischer Betrieb des WEWO-Skripts</h2>
+<p>Das WEWO-Skript basiert auf modernen Analyse- und Tracking-Mechanismen. Sein Betrieb umfasst:</p>
+<h3 id="41-asynchrones-laden-aus-einer-externen-quelle">4.1. Asynchrones Laden aus einer externen Quelle</h3>
+<p>Das Skript wird über das &lt;script&gt;-Tag in die Website des Werbetreibenden eingebettet und von einer sicheren Quelle geladen: https://rtg.wewomedia.com/track/code.js</p>
+<p>Es arbeitet asynchron, was bedeutet, dass es das Laden der Seiteninhalte oder deren Performance nicht beeinträchtigt.</p>
+<h3 id="42-ereignisbasiertes-modell">4.2. Ereignisbasiertes Modell</h3>
+<p>Es basiert auf der Struktur window.wewo, die als Ereigniswarteschlange fungiert. Beispiele für Ereignisse:</p>
+<ul>
+<li><strong>page_view</strong> – Anzeige der Seite</li>
+<li><strong>product</strong> – Aufruf der Produktseite</li>
+<li><strong>basket</strong> – Hinzufügen eines Produkts zum Warenkorb</li>
+<li><strong>confirmation</strong> – Bestätigung der Transaktion</li>
+<li><strong>email_hash</strong> – Übermittlung der gehashten E-Mail</li>
+<li><strong>custom</strong> – individuell konfigurierte nicht standardmäßige Ereignisse</li>
+</ul>
+<p>Jedes Ereignis wird in Echtzeit an die WEWO-Infrastruktur gesendet.</p>
+<h3 id="43-datenverarbeitung">4.3. Datenverarbeitung</h3>
+<p>Die vom Skript gesendeten Daten gelangen in das Analysesystem von WEWO, das:</p>
+<ul>
+<li>den Pfad des Nutzers analysiert (Verhaltens-Tracking)</li>
+<li>dynamische Nutzerprofile erstellt</li>
+<li>Daten mit Werbekampagnen und Retargeting verknüpft</li>
+<li>Personalisierung und Produktempfehlungen unterstützt</li>
+</ul>
+<p>Das System kann maschinelles Lernen (AI/ML) nutzen, um Conversion-Muster zu erkennen und Kampagnen zu optimieren.</p>
+<h3 id="44-identifizierung-des-nutzers">4.4. Identifizierung des Nutzers</h3>
+<p>Die Identifizierung kann auf Folgendem basieren:</p>
+<ul>
+<li>E-Mail-Adresse (Hash oder Klartext)</li>
+<li>IP-Adresse</li>
+<li>Cookies und Browserkennungen</li>
+<li>Browser-Fingerprinting (optional)</li>
+</ul>
+<p>WEWO TAG zielt nicht auf die eindeutige Identifizierung Ihrer Identität ab, sondern nur auf die Segmentierung von Nutzern zu Marketingzwecken.</p>
+<h3 id="45-kompatibilitat-und-sicherheit">4.5. Kompatibilität und Sicherheit</h3>
+<p>Skript – detaillierte Informationen und Regeln:</p>
+<ul>
+<li>funktioniert in den meisten Browsern und auf den meisten Geräten</li>
+<li>ist DSGVO- und ePrivacy-konform (sofern es vom Kunden/Werbetreibenden korrekt implementiert wird)</li>
+<li>kann mit dem WEWO-Debugger oder einem Tag-Manager (z. B. GTM) getestet werden</li>
+<li>unterstützt dynamische Kampagnen, E-Commerce-Tracking und CRM-Synchronisierung (optional)</li>
+</ul>
+<p>Wewo Media Sp. z o.o.<br />
+ul. Mała 18/10a<br />
+25-012 Kielce<br />
+VAT EU: PL 7011167635<br />
+KRS: 0001061932<br />
+REGON: 526603033</p>
+<p>Genehmigt am: 08.05.2024</p>
+    </article>
+    <aside class="toc" aria-label="Inhalt">
+      <div class="toc-title">Inhalt</div>
+      <ul><li><a href="#technische-anweisungen-zur-implementierung-von-wewo-tag-skripten">Technische Anweisungen zur Implementierung von WEWO TAG-Skripten</a></li><li><a href="#wewo-richtlinie-zur-datensicherheit">WEWO-Richtlinie zur Datensicherheit</a></li><li><a href="#datenschutzerklarung-wewo-skript">Datenschutzerklärung (WEWO-Skript)</a></li><li><a href="#funktionsweise-des-skripts">Funktionsweise des Skripts</a></li><li><a href="#4-technischer-betrieb-des-wewo-skripts">4. Technischer Betrieb des WEWO-Skripts</a></li></ul>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wewo Media Sp. z o.o.</span>
+    <span><a href="privacy-de.html">Datenschutzerklärung</a> · <a href="tag-policy-de.html">WEWO TAG Policy</a> · <a href="../index.html?lang=de">Zurück zur Website</a></span>
+  </div>
+</footer>
+</body>
+</html>

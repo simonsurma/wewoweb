@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEWO TAG-policy — WEWO Media</title>
+<meta name="description" content="WEWO TAG-policy — WEWO Media Sp. z o.o.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://wewomedia.com/legal/tag-policy-no.html">
+<link rel="alternate" hreflang="pl" href="https://wewomedia.com/legal/tag-policy-pl.html">
+<link rel="alternate" hreflang="en" href="https://wewomedia.com/legal/tag-policy-en.html">
+<link rel="alternate" hreflang="de" href="https://wewomedia.com/legal/tag-policy-de.html">
+<link rel="alternate" hreflang="fr" href="https://wewomedia.com/legal/tag-policy-fr.html">
+<link rel="alternate" hreflang="es" href="https://wewomedia.com/legal/tag-policy-es.html">
+<link rel="alternate" hreflang="no" href="https://wewomedia.com/legal/tag-policy-no.html">
+<link rel="alternate" hreflang="x-default" href="https://wewomedia.com/legal/tag-policy-en.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C81020'/%3E%3Cpath d='M7 9.5 11.2 22.5 16 12.6 20.8 22.5 25 9.5' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="wrap">
+    <a class="brand" href="../index.html?lang=no">
+      <span class="mark"><svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 9.5 11 22.8 16 12 21 22.8 25.5 9.5" fill="none" stroke="#fff" stroke-width="3.6"/></svg></span>
+      WEWO <span class="brand-sub">Media</span>
+    </a>
+    <nav class="lnav" aria-label="Juridisk dokument">
+      <a class="back" href="../index.html?lang=no">← Tilbake til nettsiden</a>
+      <div class="langs"><a href="tag-policy-pl.html" hreflang="pl">PL</a><a href="tag-policy-en.html" hreflang="en">EN</a><a href="tag-policy-de.html" hreflang="de">DE</a><a href="tag-policy-fr.html" hreflang="fr">FR</a><a href="tag-policy-es.html" hreflang="es">ES</a><a href="tag-policy-no.html" hreflang="no" aria-current="page">NO</a></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="doc-head">
+    <p class="eyebrow">Juridisk dokument · Sist oppdatert: 4.10.2023</p>
+    <h1>WEWO TAG-policy</h1>
+    <p class="doc-meta">Wewo Media Sp. z o.o. · ul. Mała 18/10a, 25-012 Kielce · NIP PL7011167635 · KRS 0001061932</p>
+    <p class="doc-note">Denne oversettelsen er kun informativ; den polske versjonen er bindende.</p>
+  </div>
+  <div class="grid">
+    <article class="doc">
+<p>Tekniske instruksjoner, datasikkerhet og personverndokumentasjon</p>
+<h2 id="tekniske-instruksjoner-for-implementering-av-wewo-tag-skript">Tekniske instruksjoner for implementering av WEWO TAG-skript</h2>
+<p>Supplerende dokument til implementeringsveiledningen</p>
+<h3 id="1-plassering-av-skriptet">1. Plassering av skriptet</h3>
+<p>WEWO-skriptet skal plasseres i HTML-koden på nettstedet, helst i &lt;head&gt;-seksjonen eller på slutten av &lt;body&gt;-seksjonen. Den minimale implementeringen ser slik ut:</p>
+<pre><code>&lt;script src=&quot;https://rtg.wewomedia.com/track/code.js&quot; async=&quot;true&quot; type=&quot;text/javascript&quot;&gt;&lt;/script&gt;
+&lt;script type=&quot;text/javascript&quot;&gt;
+  window.wewo = window.wewo || [];
+  window.wewo.push(
+    { event: &quot;account&quot;, account: &quot;THE ACCOUNT ID&quot; },
+    { event: &quot;email&quot;, email: &quot;USER EMAIL ADDRESS&quot; },
+    { event: &quot;page_view&quot; }
+  );
+&lt;/script&gt;
+</code></pre>
+<p>I stedet for THE ACCOUNT ID angir du kontoiden som er gitt av WEWO (eller av kunden), og i stedet for USER EMAIL ADDRESS brukerens e-postadresse (eller dens SHA1-hash).</p>
+<h3 id="2-integrasjon-pa-ulike-nettsteder">2. Integrasjon på ulike nettsteder</h3>
+<p>Det finnes ekstra implementeringer for:</p>
+<ul>
+<li><strong>Produktsider:</strong> { event: "product", productID: "PRODUCT ID" }</li>
+<li><strong>Sider med produktlister:</strong> { event: "list", listProductIDs: [...] }</li>
+<li><strong>Handlekurvsider:</strong> { event: "basket", items: [...] }</li>
+<li><strong>Sider for ordrebekreftelse:</strong> { event: "confirmation", id: "TRANSACTION ID", items: [...] }</li>
+</ul>
+<h3 id="3-piksel-for-lead-og-salgssporing">3. Piksel for lead- og salgssporing</h3>
+<p>Den individuelle pikselen leveres av WEWO for bestemte kampanjer. Pikselen skal bygges inn i samsvar med instruksjonene fra kampanjeansvarlig.</p>
+<p>*Detaljerte instruksjoner og informasjon om implementering finnes i filen for implementeringsveiledningen.</p>
+<h2 id="wewos-retningslinjer-for-datasikkerhet">WEWOs retningslinjer for datasikkerhet</h2>
+<h3 id="1-sikkerhet-ved-implementeringen">1. Sikkerhet ved implementeringen</h3>
+<ul>
+<li>WEWO TAG-skriptet leveres fra HTTPS-serveren https://rtg.wewomedia.com.</li>
+<li>Alle brukerdata (for eksempel e-post) kan sendes i kryptert form ved hjelp av SHA1-hash.</li>
+<li>Det anbefales å teste implementeringen av skriptet i et utviklingsmiljø før det settes i produksjon.</li>
+</ul>
+<h3 id="2-ansvar-for-implementering-og-drift-av-skriptene">2. Ansvar for implementering og drift av skriptene</h3>
+<ul>
+<li>Annonsøren er ansvarlig for korrekt implementering av skriptet på sitt nettsted. Vi erklærer at skriptet er fritt for tekniske og juridiske mangler. Vi garanterer likevel ikke for korrekt drift eller atferd i alle situasjoner.</li>
+<li>Feil som følger av konflikter med andre skript eller endringer i nettstedets struktur, kan påvirke korrekt sporing og attribusjon; den endelige valideringen ligger hos annonsøren, og kodene hjelper med å telle transaksjoner.</li>
+<li>WEWO MEDIA er ikke ansvarlig for implementeringen av skriptet på klientsiden eller for manglende overvåking av skriptets drift.</li>
+<li>WEWO TAG-skriptet som er ansvarlig for IP-retargeting (RTG), er utformet for å støtte annonsekampanjer og spore konverteringer. Endelig konverteringsattribusjon og sporing av trafikkilde ligger utelukkende hos annonsøren, som bærer fullt ansvar for å analysere og tolke skriptets ytelse.</li>
+<li>WEWO MEDIA er ikke ansvarlig for skader forårsaket av feilfungerende tekniske verktøy, skript eller systemer, samt annonsørens miljø.</li>
+<li>Dersom det oppdages uregelmessigheter i driften av skriptet eller WEWO-systemene, er annonsøren forpliktet til umiddelbart å melde fra om situasjonen til WEWO MEDIA, stanse eller pause annonsekampanjen og avtale en trafikkrevisjon og analyse av skriptets drift.</li>
+</ul>
+<p>Feil i skriptets drift kan skyldes problemer på annonsørens eller partnerens side, av mange tekniske årsaker, for eksempel:</p>
+<p>A. Feil implementering av skriptet (for eksempel med HTML-/JS-feil)</p>
+<p>B. Konflikter med andre skript eller tagger på kundens nettsted</p>
+<p>C. Endringer på nettstedet uten å informere Wewo Media (for eksempel endring av strukturen i skjemaer)</p>
+<p>D. Ingen testing på klientsiden, ingen revisjon av skriptets drift (påvirkning fra andre skript)</p>
+<p>E. Feil håndtering av informasjonskapsler eller brukerdata, som kan påvirke tellingen av konverteringer og attribusjonen av konverteringer til kilden</p>
+<p>F. Andre tekniske problemer som kan oppstå i kundens eller annonsørens miljø, og som WEWO MEDIA ikke har innflytelse over</p>
+<h3 id="3-verifisering-av-driften">3. Verifisering av driften</h3>
+<ul>
+<li>WEWO anbefaler å gjennomføre en revisjon etter implementeringen og etter hver endring av nettstedets struktur.</li>
+<li>Teammøter for teknisk synkronisering er mulig.</li>
+</ul>
+<h2 id="personvernerklring-wewo-skript">Personvernerklæring (WEWO-skript)</h2>
+<h3 id="1-innsamlede-data">1. Innsamlede data</h3>
+<ul>
+<li>Skriptet samler inn data om brukeratferd på nettstedet (for eksempel sidevisninger, interaksjoner med produkter, innhold i handlekurven).</li>
+<li>Dersom en e-postadresse (eller dens hash) oppgis, kan den brukes til å matche brukeren i WEWOs database.</li>
+</ul>
+<h3 id="2-databehandling">2. Databehandling</h3>
+<ul>
+<li>Dataene behandles for å opprette brukerprofiler og optimalisere annonsekampanjer (remarketing, retargeting, personalisering).</li>
+<li>E-poster sendes utelukkende fra WEWO-servere, under merkevaren WEWO MEDIA, basert på opt-in-samtykker.</li>
+<li>WEWO TAG-skriptet kan bruke informasjonskapsler og lignende teknologier (for eksempel localStorage, web beacons) for å: identifisere tilbakevendende brukere, analysere atferden deres på nettstedet, tilpasse annonseinnhold (profilering og personalisering) og spore konverteringsbanen (lead- og salgsattribusjon).</li>
+<li>Informasjonskapsler kan være førstepartsfiler (plassert av annonsørens domene) eller tredjepartsfiler (for eksempel fra domenet rtg.wewomedia.com). Lagringstiden for informasjonskapsler avhenger av formålet og kan variere fra én økt til flere måneder.</li>
+<li>Brukeren kan administrere samtykke til informasjonskapsler via nettleserinnstillinger eller en samtykkemekanisme (såkalte CMP – Consent Management Platform).</li>
+<li>Annonsøren er forpliktet til å sikre en egnet mekanisme for innhenting og dokumentasjon av samtykke i samsvar med bestemmelsene i GDPR og ePrivacy (for eksempel direktiv 2002/58/EF) eller andre relevante bestemmelser om beskyttelse av personopplysninger og/eller behandling av dem.</li>
+</ul>
+<h3 id="regler-for-gdpr-samsvar">Regler for GDPR-samsvar</h3>
+<ul>
+<li>Skriptet samler ikke inn personopplysninger direkte – dersom e-postfunksjonen brukes, bør annonsøren sikre samsvar med GDPR (for eksempel hensiktsmessig informasjon i brukerens personvernerklæring).</li>
+</ul>
+<p>Behandling av IP-adresser: Som del av WEWO-skriptets drift kan IP-adresser til brukere som besøker annonsørens nettsted, samles inn og behandles. Denne informasjonen brukes til følgende formål:</p>
+<p>A. Analytiske formål (for eksempel måling av antall unike brukere)</p>
+<p>B. Markedsføringsformål (for eksempel IP-retargeting)</p>
+<p>C. Sikkerhetsformål (for eksempel forebygging av misbruk og botangrep)</p>
+<ul>
+<li>IP-adresser kan brukes til å: fastslå brukerens omtrentlige geografiske plassering (land, by), oppdage misbruk (for eksempel forsøk på svindel) og tilpasse annonser ved hjelp av modellen for IP-retargeting (RTG). IP-adresser kombineres ikke med andre personopplysninger om brukeren med mindre brukeren frivillig har oppgitt slike data (for eksempel e-postadresse). WEWO bruker ikke IP-adresser til å identifisere en fysisk person entydig, men som en teknisk økt- og plasseringsidentifikator. Annonsøren bør informere brukerne på egnet måte om behandlingen av IP-adresser i sin personvernerklæring, i samsvar med kravene i GDPR og lokale personvernregler.</li>
+<li>WEWO tilbyr GDPR-kompatible mekanismer for behandling av hashede data.</li>
+</ul>
+<h2 id="hvordan-skriptet-fungerer">Hvordan skriptet fungerer</h2>
+<ol>
+<li>Skriptet fungerer basert på hendelsesbasert sporing – det betyr at hver brukerinteraksjon sendes som en hendelse (for eksempel page_view, basket, confirmation).</li>
+<li>Informasjonen sendes i sanntid til WEWOs infrastruktur.</li>
+<li>Dataene analyseres av systemer basert på maskinlæring for å:<ul>
+<li>identifisere potensielle konverteringer, spore konverteringer, telle konverteringer</li>
+<li>levere tilpasset markedsføringsinnhold</li>
+<li>optimalisere kampanjer i sanntid</li>
+<li>muliggjøre retargeting (RTG) basert på brukernes IP-adresser</li>
+<li>basert på data om brukeraktivitet, inkludert IP-adressene deres, styre retargeting-kampanjer (RTG)</li>
+<li>retargeting (RTG) gjør det mulig å gjenoppta kontakten med brukere som tidligere har besøkt en annonsørs nettsted, ved å tilpasse annonseinnhold på andre sider eller kanaler. Disse tiltakene øker konverteringene og forbedrer kampanjenes effektivitet.</li>
+</ul>
+</li>
+</ol>
+<h2 id="4-teknisk-drift-av-wewo-skriptet">4. Teknisk drift av WEWO-skriptet</h2>
+<p>WEWO-skriptet er basert på moderne analyse- og sporingmekanismer. Driften omfatter:</p>
+<h3 id="41-asynkron-lasting-fra-en-ekstern-kilde">4.1. Asynkron lasting fra en ekstern kilde</h3>
+<p>Skriptet bygges inn på annonsørens nettsted ved hjelp av &lt;script&gt;-taggen og lastes fra en sikker kilde: https://rtg.wewomedia.com/track/code.js</p>
+<p>Det fungerer asynkront, noe som betyr at det ikke påvirker lasting av sideinnholdet eller ytelsen.</p>
+<h3 id="42-hendelsesdrevet-modell">4.2. Hendelsesdrevet modell</h3>
+<p>Det er basert på strukturen window.wewo, som fungerer som en hendelseskø. Eksempler på hendelser:</p>
+<ul>
+<li><strong>page_view</strong> – visning av siden</li>
+<li><strong>product</strong> – besøk på produktsiden</li>
+<li><strong>basket</strong> – legge et produkt i handlekurven</li>
+<li><strong>confirmation</strong> – bekreftelse av transaksjonen</li>
+<li><strong>email_hash</strong> – overføring av hashet e-post</li>
+<li><strong>custom</strong> – ikke-standard hendelser konfigurert individuelt</li>
+</ul>
+<p>Hver hendelse sendes til WEWOs infrastruktur i sanntid.</p>
+<h3 id="43-databehandling">4.3. Databehandling</h3>
+<p>Dataene som sendes av skriptet, går til WEWOs analysesystem, som:</p>
+<ul>
+<li>analyserer brukerens bane (atferdssporing)</li>
+<li>bygger dynamiske brukerprofiler</li>
+<li>kombinerer data med annonsekampanjer og retargeting</li>
+<li>støtter personalisering og produktanbefalinger</li>
+</ul>
+<p>Systemet kan bruke maskinlæring (AI/ML) for å identifisere konverteringsmønstre og optimalisere kampanjer.</p>
+<h3 id="44-identifisering-av-brukeren">4.4. Identifisering av brukeren</h3>
+<p>Identifisering kan baseres på:</p>
+<ul>
+<li>e-postadresse (hash eller klartekst)</li>
+<li>IP-adresse</li>
+<li>informasjonskapsler og nettleseridentifikatorer</li>
+<li>nettleserens fingeravtrykk (valgfritt)</li>
+</ul>
+<p>WEWO TAG har ikke som mål å identifisere identiteten din entydig, men bare å segmentere brukere for markedsføringsformål.</p>
+<h3 id="45-kompatibilitet-og-sikkerhet">4.5. Kompatibilitet og sikkerhet</h3>
+<p>Skript – detaljert informasjon og regler:</p>
+<ul>
+<li>fungerer i de fleste nettlesere og på de fleste enheter</li>
+<li>er i samsvar med GDPR og ePrivacy (forutsatt korrekt implementering av kunden/annonsøren)</li>
+<li>kan testes med WEWO-feilsøkeren eller en taggbehandler (for eksempel GTM)</li>
+<li>støtter dynamiske kampanjer, e-handelssporing og CRM-synkronisering (valgfritt)</li>
+</ul>
+<p>Wewo Media Sp. z o.o.<br />
+ul. Mała 18/10a<br />
+25-012 Kielce<br />
+VAT EU: PL 7011167635<br />
+KRS: 0001061932<br />
+REGON: 526603033</p>
+<p>Godkjent: 08.05.2024</p>
+    </article>
+    <aside class="toc" aria-label="Innhold">
+      <div class="toc-title">Innhold</div>
+      <ul><li><a href="#tekniske-instruksjoner-for-implementering-av-wewo-tag-skript">Tekniske instruksjoner for implementering av WEWO TAG-skript</a></li><li><a href="#wewos-retningslinjer-for-datasikkerhet">WEWOs retningslinjer for datasikkerhet</a></li><li><a href="#personvernerklring-wewo-skript">Personvernerklæring (WEWO-skript)</a></li><li><a href="#hvordan-skriptet-fungerer">Hvordan skriptet fungerer</a></li><li><a href="#4-teknisk-drift-av-wewo-skriptet">4. Teknisk drift av WEWO-skriptet</a></li></ul>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wewo Media Sp. z o.o.</span>
+    <span><a href="privacy-no.html">Personvernerklæring</a> · <a href="tag-policy-no.html">WEWO TAG Policy</a> · <a href="../index.html?lang=no">Tilbake til nettsiden</a></span>
+  </div>
+</footer>
+</body>
+</html>
